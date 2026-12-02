@@ -14,6 +14,7 @@ import { statusCallbackUrl } from "@/lib/sms/urls";
 import type { SendTextResult } from "@/lib/sms/send";
 import { audienceSchema } from "./audience";
 import { loadCampaignProps, type LooseDb } from "./props";
+import { siteUrl as publicSiteUrl } from "@/lib/site/url";
 
 /**
  * Sends a campaign (contracts/http-endpoints.md). One message is
@@ -211,7 +212,7 @@ export async function sendCampaign(
   if (startError) fail();
 
   const env: SendEnv = {
-    siteUrl: options.siteUrl ?? process.env.NEXT_PUBLIC_SITE_URL ?? "",
+    siteUrl: options.siteUrl ?? publicSiteUrl(),
     rsvpPath: options.rsvpPath ?? process.env.GUEST_RSVP_PATH ?? "/rsvp",
     // The message type decides where a personal link lands.
     messageTypeKey: campaign.message_type_key,

@@ -8,6 +8,7 @@ import { destinationFor, withDestination } from "@/lib/auth/destination";
 import { textSegments } from "@/lib/campaigns/send-window";
 import { renderText } from "@/lib/sms/texts";
 import { isSmsConfigured } from "@/lib/sms/state";
+import { siteUrl as publicSiteUrl } from "@/lib/site/url";
 
 export default async function SettingsPage() {
   const session = await requireStaffPage();
@@ -17,7 +18,7 @@ export default async function SettingsPage() {
     loadStaff(session.supabase),
     loadEventOptions(session.supabase),
   ]);
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "";
+  const siteUrl = publicSiteUrl();
   const card = await loadSaveTheDate(session.supabase, siteUrl).catch(
     () => null,
   );

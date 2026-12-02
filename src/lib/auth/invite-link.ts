@@ -1,4 +1,5 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
+import { siteUrl as publicSiteUrl } from "@/lib/site/url";
 
 /**
  * Personal invite links are derived, not stored (research R3). A link is
@@ -95,7 +96,7 @@ export function parseInviteToken(
 export function inviteLinkUrl(
   householdId: string,
   version: number,
-  siteUrl: string = process.env.NEXT_PUBLIC_SITE_URL ?? "",
+  siteUrl: string = publicSiteUrl(),
 ): string {
   const base = siteUrl.replace(/\/+$/, "");
   return `${base}/i/${inviteToken(householdId, version)}`;

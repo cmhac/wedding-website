@@ -105,6 +105,24 @@ Keep the production project's Site URL set to production. Do not use a bare
 `*.vercel.app` pattern: it would allow every Vercel app. Previews behind Vercel's
 Deployment Protection ask for a Vercel sign-in first.
 
+### Texts from previews
+
+Texts sent from a preview build their links on the preview's own address, like
+sign-in links do. Twilio's delivery updates go back to that preview too, but
+previews sit behind Vercel's Deployment Protection, which turns Twilio away and
+leaves preview texts showing "still queued". To let Twilio through, turn on
+**Protection Bypass for Automation** in Vercel (the project's Settings,
+Deployment Protection) and redeploy. Vercel then gives every deployment the
+secret as `VERCEL_AUTOMATION_BYPASS_SECRET`, and on previews only the site adds
+it to Twilio's delivery address as the `x-vercel-protection-bypass` query
+parameter that Vercel documents for webhooks. The secret is visible to Twilio
+in that address. Production does not use it.
+
+Start a preview sign-in on the deployment's own address (the one ending in
+`-<team slug>.vercel.app` with a random part), not the branch address
+(`…-git-<branch>-…`): the sign-in link always returns to the deployment's own
+address, and the sign-in fails if it started on a different one.
+
 ### Email from previews
 
 Previews send real email through the same Resend account and verified domain as

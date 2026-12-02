@@ -226,6 +226,31 @@ describe("sendCampaign by text", () => {
     expect(arg.body.length).toBeLessThanOrEqual(160);
   });
 
+  it("builds the link and the status callback on a preview's own address when no site address is set", async () => {
+    const saved = { ...process.env };
+    process.env.NEXT_PUBLIC_SITE_URL = "";
+    process.env.VERCEL_ENV = "preview";
+    process.env.VERCEL_URL = "app-abc.vercel.app";
+    try {
+      const { textSender, run } = setup({
+        contacts: [phone("h-1", 1, "opted_in")],
+        households: ["h-1"],
+      });
+      await run({ siteUrl: undefined });
+      const arg = (
+        textSender.mock.calls as unknown as [
+          { body: string; statusCallback?: string },
+        ][]
+      )[0][0];
+      expect(arg.body).toMatch(/https:\/\/app-abc\.vercel\.app\/i\/\S+ STOP/);
+      expect(arg.statusCallback).toBe(
+        "https://app-abc.vercel.app/api/webhooks/twilio",
+      );
+    } finally {
+      process.env = saved;
+    }
+  });
+
   it("records the message id and the number used, and never sends an email in a text campaign", async () => {
     const { db, emailSend, run } = setup({
       contacts: [email("h-1"), phone("h-1", 1, "opted_in")],

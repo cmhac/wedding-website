@@ -1,5 +1,6 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
 import { decodeId, encodeId } from "./invite-link";
+import { siteUrl as publicSiteUrl } from "@/lib/site/url";
 
 /**
  * The sign-in link in a text (research: The sign-in link in a text must
@@ -81,7 +82,7 @@ export function parseTimedToken(
 export function timedLinkUrl(
   householdId: string,
   version: number,
-  siteUrl: string = process.env.NEXT_PUBLIC_SITE_URL ?? "",
+  siteUrl: string = publicSiteUrl(),
   now: Date = new Date(),
 ): string {
   return `${siteUrl.replace(/\/+$/, "")}/t/${timedToken(householdId, version, now)}`;

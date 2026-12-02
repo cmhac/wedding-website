@@ -6,6 +6,7 @@ import { getSession } from "@/lib/auth/session";
 import { recordHouseholdOpened } from "@/lib/site/opened";
 import { getConsentPrompt } from "@/lib/sms/consent";
 import { getSmsState } from "@/lib/sms/state";
+import { siteUrl as publicSiteUrl } from "@/lib/site/url";
 
 // Read per request: the answer depends on the visitor's session cookie.
 export const dynamic = "force-dynamic";
@@ -41,7 +42,7 @@ export default async function SaveTheDatePage() {
   const session = await readSession();
   if (!session) redirect("/");
 
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "";
+  const siteUrl = publicSiteUrl();
   // Independent reads and the open record run together.
   const [details, consent] = await Promise.all([
     loadSaveTheDate(session.supabase, siteUrl).catch(() => null),
