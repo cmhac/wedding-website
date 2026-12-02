@@ -11,6 +11,7 @@ import { getSmsState, isSmsConfigured } from "@/lib/sms/state";
 import { audienceFromForm } from "../audience-form";
 import { formatPacific, pacificLocalToIso } from "../time";
 import { runAdminAction, type ActionResult } from "./shared";
+import { siteUrl as publicSiteUrl } from "@/lib/site/url";
 
 const CAMPAIGNS_PATH = "/admin/campaigns";
 const EDITABLE = ["draft", "scheduled"];
@@ -278,7 +279,7 @@ export async function previewAudience(
           const cost = previewTextCost(
             input.messageType,
             total,
-            process.env.NEXT_PUBLIC_SITE_URL ?? "",
+            publicSiteUrl(),
           );
           if (cost) {
             texts.segmentsPerText = cost.segmentsPerText;

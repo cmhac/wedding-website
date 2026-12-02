@@ -30,6 +30,7 @@ import { messageFor } from "@/lib/admin/messages";
 import { isForbidden, requireStaffPage } from "@/lib/admin/session";
 import { textSendWarning } from "@/lib/campaigns/send-window";
 import { getSmsState } from "@/lib/sms/state";
+import { siteUrl as publicSiteUrl } from "@/lib/site/url";
 
 type SearchParams = Record<string, string | string[] | undefined>;
 
@@ -118,7 +119,7 @@ export default async function CampaignsPage({
       campaign && editable && campaign.messageTypeKey === "save_the_date"
         ? await loadReadiness(supabase as never, {
             channel: campaign.channel ?? "email",
-            siteUrl: process.env.NEXT_PUBLIC_SITE_URL ?? "",
+            siteUrl: publicSiteUrl(),
             sms: { configured: sms.configured, enabled: sms.enabled },
           }).catch(() => null)
         : null;

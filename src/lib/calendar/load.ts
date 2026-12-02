@@ -1,5 +1,6 @@
 import { callRpc } from "@/lib/guest-api/request";
 import { shapeSaveTheDate, type SaveTheDate } from "./details";
+import { siteUrl as publicSiteUrl } from "@/lib/site/url";
 
 /**
  * Reads the save the date details with the caller's own client (a guest or a
@@ -8,7 +9,7 @@ import { shapeSaveTheDate, type SaveTheDate } from "./details";
  */
 export async function loadSaveTheDate(
   supabase: unknown,
-  siteUrl: string = process.env.NEXT_PUBLIC_SITE_URL ?? "",
+  siteUrl: string = publicSiteUrl(),
 ): Promise<SaveTheDate | null> {
   const { data, error } = await callRpc(supabase, "get_save_the_date");
   if (error) return null;

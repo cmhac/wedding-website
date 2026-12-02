@@ -67,6 +67,20 @@ describe("timed sign-in links", () => {
     expect(url.length).toBeLessThanOrEqual(90);
   });
 
+  it("uses a preview deployment's own address when no site address is set", () => {
+    const saved = { ...process.env };
+    process.env.NEXT_PUBLIC_SITE_URL = "";
+    process.env.VERCEL_ENV = "preview";
+    process.env.VERCEL_URL = "app-abc.vercel.app";
+    try {
+      expect(timedLinkUrl(HOUSEHOLD, 3)).toMatch(
+        /^https:\/\/app-abc\.vercel\.app\/t\//,
+      );
+    } finally {
+      process.env = saved;
+    }
+  });
+
   it("requires the secret", () => {
     delete process.env.INVITE_LINK_SECRET;
     expect(() => timedToken(HOUSEHOLD, 3, NOW)).toThrow();

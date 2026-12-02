@@ -3,6 +3,7 @@ import { errorResponse } from "@/lib/api-errors";
 import { buildIcs } from "@/lib/calendar/ics";
 import { entryFor } from "@/lib/calendar/details";
 import { loadSaveTheDate } from "@/lib/calendar/load";
+import { siteUrl as publicSiteUrl } from "@/lib/site/url";
 
 /**
  * GET: the save the date as a calendar file (contracts/calendar.md), for a
@@ -16,7 +17,7 @@ export async function GET() {
     if (!details) {
       return errorResponse(500, "server_error", "Something went wrong.");
     }
-    const entry = entryFor(details, process.env.NEXT_PUBLIC_SITE_URL ?? "");
+    const entry = entryFor(details, publicSiteUrl());
     if (!entry) {
       return errorResponse(409, "not_ready", "The date is not set yet.");
     }

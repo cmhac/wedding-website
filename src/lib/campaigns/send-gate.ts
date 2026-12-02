@@ -2,6 +2,7 @@ import "server-only";
 import { getSmsState } from "@/lib/sms/state";
 import type { LooseDb } from "./props";
 import { firstBlocked, loadReadiness, type ReadinessItem } from "./readiness";
+import { siteUrl as publicSiteUrl } from "@/lib/site/url";
 
 /**
  * The check before a real save the date send: a hard gap in the readiness list
@@ -42,7 +43,7 @@ export async function sendGate(
   }));
   const items = await loadReadiness(db, {
     channel,
-    siteUrl: process.env.NEXT_PUBLIC_SITE_URL ?? "",
+    siteUrl: publicSiteUrl(),
     sms: { configured: sms.configured, enabled: sms.enabled },
   });
   return firstBlocked(items);

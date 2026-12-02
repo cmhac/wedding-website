@@ -131,6 +131,20 @@ describe("inviteLinkUrl", () => {
     );
   });
 
+  it("uses a preview deployment's own address when no site address is set", () => {
+    const saved = { ...process.env };
+    process.env.NEXT_PUBLIC_SITE_URL = "";
+    process.env.VERCEL_ENV = "preview";
+    process.env.VERCEL_URL = "app-abc.vercel.app";
+    try {
+      expect(inviteLinkUrl(ID, 1)).toBe(
+        `https://app-abc.vercel.app/i/${inviteToken(ID, 1)}`,
+      );
+    } finally {
+      process.env = saved;
+    }
+  });
+
   it("does not double a trailing slash on the site address", () => {
     process.env.NEXT_PUBLIC_SITE_URL = "https://wedding.example/";
     expect(inviteLinkUrl(ID, 1)).toMatch(
